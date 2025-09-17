@@ -1265,3 +1265,116 @@ footer {
   60% { transform: rotate(-5deg); }
   70%, 100% { transform: rotate(0deg); }
 }
+
+
+/* Owner Section Styling */
+.owner-section {
+  background: linear-gradient(135deg, #000, #111);
+  padding: 70px 20px;
+  color: #fff;
+}
+
+.owner-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Center Owner Card */
+.owner-card {
+  text-align: center;
+  background: #fff;
+  color: #000;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.owner-card .section-title {
+  color: #e63946; /* Red */
+  margin-bottom: 15px;
+}
+
+.owner-photo {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #f1c40f; /* Yellow */
+  animation: pulse-border 3s infinite;
+}
+
+.owner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.owner-card:hover .owner-photo img {
+  transform: scale(1.1);
+}
+
+.owner-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.owner-role {
+  color: #e63946;
+  font-weight: 600;
+}
+
+/* Left & Right Animated Text */
+.animated-text-left, .animated-text-right {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #f1c40f; /* Yellow */
+  line-height: 1.5;
+}
+
+/* Word by word animation */
+.animated-text-left span,
+.animated-text-right span {
+  opacity: 0;
+  display: inline-block;
+  animation: fadeInWord 0.6s forwards;
+}
+
+.animated-text-left span {
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+.animated-text-right span {
+  animation-delay: calc(var(--i) * 0.3s);
+  color: #fff;
+}
+
+@keyframes fadeInWord {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Floating photo card effect */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Glowing border effect */
+@keyframes pulse-border {
+  0% { box-shadow: 0 0 15px #f1c40f, 0 0 30px #f1c40f; }
+  50% { box-shadow: 0 0 30px #e63946, 0 0 60px #e63946; }
+  100% { box-shadow: 0 0 15px #f1c40f, 0 0 30px #f1c40f; }
+}
+
